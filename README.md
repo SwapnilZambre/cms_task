@@ -76,7 +76,4 @@ The project leans on reactive streams instead of imperative state updates:
 - The API is simulated through an Angular HTTP interceptor instead of a real backend or `json-server`.
 - Charts are rendered with lightweight SVG/CSS, keeping the app dependency-free.
 
-## Notes
-
-The project is structured to be realistic for a 2 to 3 day implementation and is ready to be expanded into a production dashboard.
 
