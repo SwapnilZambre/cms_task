@@ -1,0 +1,51 @@
+<article class="chart-card panel">
+  <header class="chart-card__header">
+    <div>
+      <h3 class="chart-card__title">{{ title }}</h3>
+      <p *ngIf="subtitle" class="chart-card__subtitle">{{ subtitle }}</p>
+    </div>
+  </header>
+
+  <ng-container *ngIf="hasData; else emptyState">
+    <ng-container [ngSwitch]="type">
+      <div *ngSwitchCase="'line'" class="chart-line">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="chart-line__area" [attr.d]="lineAreaPath"></path>
+          <polyline class="chart-line__line" [attr.points]="linePoints"></polyline>
+        </svg>
+        <ul class="chart-line__labels">
+          <li *ngFor="let point of data; trackBy: trackByLabel">{{ point.label }}</li>
+        </ul>
+      </div>
+
+      <div *ngSwitchCase="'bar'" class="chart-bar">
+        <div class="chart-bar__item" *ngFor="let point of data; trackBy: trackByLabel">
+          <div class="chart-bar__track">
+            <div class="chart-bar__fill" [style.height.%]="barHeight(point)"></div>
+          </div>
+          <div class="chart-bar__meta">
+            <span>{{ point.label }}</span>
+            <strong>{{ point.value }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div *ngSwitchCase="'pie'" class="chart-pie">
+        <div class="chart-pie__circle" [style.background]="pieGradient"></div>
+        <ul class="chart-pie__legend">
+          <li *ngFor="let point of data; trackBy: trackByLabel">
+            <span class="chart-pie__dot" [style.background]="point.color"></span>
+            <span>{{ point.label }}</span>
+            <strong>{{ point.value }}%</strong>
+          </li>
+        </ul>
+      </div>
+    </ng-container>
+  </ng-container>
+
+  <ng-template #emptyState>
+    <div class="chart-card__empty">
+      No chart data available for the current filters.
+    </div>
+  </ng-template>
+</article>

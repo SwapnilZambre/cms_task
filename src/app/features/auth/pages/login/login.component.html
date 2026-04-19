@@ -1,0 +1,32 @@
+<section class="login-page">
+  <div class="login-card panel">
+    <div class="login-card__header">
+      <p class="eyebrow">Login</p>
+      <h1>Sign in</h1>
+      <p class="login-card__copy">Use the demo credentials to open the dashboard.</p>
+    </div>
+
+    <form class="login-form" [formGroup]="form" (ngSubmit)="submit()">
+      <label class="field">
+        <span class="field__label">Email</span>
+        <input type="email" formControlName="email" placeholder="admin@acme.com" class="input" />
+      </label>
+      <label class="field">
+        <span class="field__label">Password</span>
+        <input type="password" formControlName="password" placeholder="Admin123!" class="input" />
+      </label>
+
+      <p *ngIf="errorMessage" class="error-box">
+        {{ errorMessage }}
+      </p>
+
+      <button type="submit" [disabled]="isSubmitting" class="btn btn--primary login-form__button">
+        {{ isSubmitting ? 'Authenticating...' : 'Enter dashboard' }}
+      </button>
+    </form>
+
+    <div class="login-card__footnote">
+      Demo credentials: <strong>admin&#64;acme.com / Admin123!</strong>
+    </div>
+  </div>
+</section>

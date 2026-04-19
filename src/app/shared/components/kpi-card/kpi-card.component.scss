@@ -1,0 +1,31 @@
+.kpi-card {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.kpi-card__meta {
+  display: grid;
+  gap: 4px;
+}
+
+.kpi-card__label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.kpi-card__detail {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.kpi-card__value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+}

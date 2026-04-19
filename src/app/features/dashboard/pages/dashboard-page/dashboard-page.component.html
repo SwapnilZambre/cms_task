@@ -1,0 +1,116 @@
+<section class="page">
+  <header class="page__header panel">
+    <div class="page__intro">
+      <p class="eyebrow">Dashboard</p>
+      <h1>Alert Console</h1>
+      <p class="page__copy">View alerts, filter records, and review the current system status.</p>
+    </div>
+
+    <div class="page__actions">
+      <button type="button" class="btn btn--secondary" (click)="toggleTheme()">
+        <span class="material-symbols-outlined" aria-hidden="true">{{ themeIcon() }}</span>
+        {{ themeLabel() }}
+      </button>
+      <div class="user-chip">
+        <span class="material-symbols-outlined user-chip__icon" aria-hidden="true">person</span>
+        <span class="user-chip__label">Signed in user</span>
+        <strong class="user-chip__avatar">{{ userInitials() }}</strong>
+      </div>
+      <button type="button" class="btn btn--primary" (click)="refresh()">
+        <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+        Refresh
+      </button>
+      <button type="button" class="btn btn--ghost" (click)="logout()">
+        <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <section class="panel filters" [formGroup]="filtersForm">
+    <label class="field">
+      <span class="field__label">Search</span>
+      <input type="search" formControlName="query" placeholder="Search alerts" class="input" />
+    </label>
+    <label class="field">
+      <span class="field__label">Severity</span>
+      <select formControlName="severity" class="input">
+        <option value="all">All</option>
+        <option value="critical">Critical</option>
+        <option value="warning">Warning</option>
+        <option value="info">Info</option>
+      </select>
+    </label>
+    <label class="field">
+      <span class="field__label">Period</span>
+      <select formControlName="period" class="input">
+        <option value="24h">Last 24 hours</option>
+        <option value="7d">Last 7 days</option>
+        <option value="30d">Last 30 days</option>
+      </select>
+    </label>
+  </section>
+
+  <ng-container *ngIf="vm$ | async as vm">
+    <div class="state panel" *ngIf="vm.state === 'loading'">
+      <div class="spinner"></div>
+      <p>Loading alerts...</p>
+    </div>
+
+    <div class="state state--error panel" *ngIf="vm.state === 'error'">
+      <h2>Dashboard unavailable</h2>
+      <p>{{ vm.message }}</p>
+    </div>
+
+    <ng-container *ngIf="vm.state === 'loaded'">
+      <section class="kpi-grid">
+        <app-kpi-card
+          label="Total Alerts"
+          [value]="vm.data.summary.totalAlerts"
+          detail="Alerts in the selected window"
+        ></app-kpi-card>
+        <app-kpi-card
+          label="Active Users"
+          [value]="vm.data.summary.activeUsers"
+          detail="Users currently signed in"
+        ></app-kpi-card>
+        <app-kpi-card
+          label="System Health"
+          [value]="vm.data.summary.systemHealth + '%'"
+          detail="Overall platform health"
+        ></app-kpi-card>
+      </section>
+
+      <section class="chart-grid">
+        <app-chart
+          title="Incident Trend"
+          subtitle="Alerts over time"
+          type="line"
+          [data]="vm.data.lineSeries"
+        ></app-chart>
+        <app-chart
+          title="Severity Breakdown"
+          subtitle="By severity"
+          type="bar"
+          [data]="vm.data.barSeries"
+        ></app-chart>
+        <app-chart
+          title="Resolution Distribution"
+          subtitle="By status"
+          type="pie"
+          [data]="vm.data.pieSeries"
+        ></app-chart>
+      </section>
+
+      <app-data-table
+        title="Alert Console"
+        subtitle="Filter, sort, and review alert records"
+        [columns]="tableColumns"
+        [rows]="vm.data.alerts"
+        emptyMessage="No alerts match the selected filters."
+      ></app-data-table>
+
+      <p class="updated-at">Last refreshed: {{ vm.data.lastUpdated | date : 'medium' }}</p>
+    </ng-container>
+  </ng-container>
+</section>

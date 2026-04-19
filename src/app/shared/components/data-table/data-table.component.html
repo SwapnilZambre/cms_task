@@ -1,0 +1,86 @@
+<section class="table-card panel">
+  <header class="table-card__header">
+    <div>
+      <h3 class="table-card__title">{{ title }}</h3>
+      <p *ngIf="subtitle" class="table-card__subtitle">{{ subtitle }}</p>
+    </div>
+
+    <label class="field">
+      <span class="field__label">Filter</span>
+      <input type="search" [formControl]="searchControl" placeholder="Search alerts" class="input input--wide" />
+    </label>
+  </header>
+
+  <div *ngIf="loading" class="table-state">Loading alerts...</div>
+  <div *ngIf="!loading && error" class="table-state table-state--error">
+    {{ error }}
+  </div>
+
+  <ng-container *ngIf="!loading && !error">
+    <ng-container *ngIf="vm$ | async as vm">
+      <div class="table-wrap" *ngIf="vm.rows.length > 0; else emptyState">
+        <table class="table">
+          <thead>
+            <tr>
+              <th
+                *ngFor="let column of columns; trackBy: trackByColumn"
+                [class.table__th--sortable]="column.sortable"
+                (click)="setSort(column)"
+              >
+                {{ column.label }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of vm.rows; trackBy: trackByRow" (click)="selectRow(row)">
+              <td
+                *ngFor="let column of columns; trackBy: trackByColumn"
+                [class.table__td--center]="column.align === 'center'"
+                [class.table__td--right]="column.align === 'right'"
+              >
+                <span *ngIf="column.key === 'severity' || column.key === 'status'" class="status-chip" [ngClass]="statusClass(row[column.key])">
+                  {{ cellValue(row, column) }}
+                </span>
+                <span *ngIf="column.key !== 'severity' && column.key !== 'status'">
+                  {{ cellValue(row, column) }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ng-template #emptyState>
+        <div class="table-state">{{ emptyMessage }}</div>
+      </ng-template>
+
+      <footer class="table-card__footer">
+        <div>Rows {{ vm.rows.length }} of {{ vm.filteredCount }}</div>
+
+        <div class="table-card__controls">
+          <label class="field field--inline">
+            <span>Rows per page</span>
+            <select [value]="vm.pageSize" (change)="setPageSizeFromEvent($event)" class="input input--small">
+              <option [value]="5">5</option>
+              <option [value]="10">10</option>
+              <option [value]="20">20</option>
+            </select>
+          </label>
+
+          <button type="button" class="btn btn--ghost btn--small" (click)="previousPage()" [disabled]="vm.pageIndex === 0">
+            Previous
+          </button>
+          <span>Page {{ vm.pageIndex + 1 }} / {{ vm.pageCount }}</span>
+          <button
+            type="button"
+            class="btn btn--ghost btn--small"
+            (click)="nextPage(vm)"
+            [disabled]="vm.pageIndex + 1 >= vm.pageCount"
+          >
+            Next
+          </button>
+        </div>
+      </footer>
+    </ng-container>
+  </ng-container>
+</section>
