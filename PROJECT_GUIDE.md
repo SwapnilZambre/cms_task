@@ -37,6 +37,7 @@ The app is built to look like an enterprise dashboard, but the data is mocked so
 - `switchMap` to cancel old dashboard requests when filters change
 - `debounceTime` to avoid firing requests on every keystroke
 - `signal` and `computed` for the theme toggle and user initials badge
+- `Chart.js` for line, bar, and pie visualizations
 
 ### Mock API
 - Angular HTTP interceptors
@@ -181,7 +182,7 @@ These choices were made to keep the app efficient:
 - `trackBy` in `ngFor`
 - reactive streams instead of heavy manual state handling
 - standalone components for page-level screens
-- simple SVG charts instead of large chart libraries
+- `Chart.js` for reusable, standard chart rendering
 
 ## 8. Reusable Components
 
@@ -258,7 +259,7 @@ You can explain the dashboard like this:
 - dashboard data comes from a mocked API interceptor
 - the service layer uses RxJS to merge filters and refresh actions
 - the table is a reusable component with sorting and pagination
-- charts are lightweight SVG/CSS components
+- charts are rendered through a reusable `Chart.js` wrapper component
 - theme is controlled globally with CSS variables
 - the whole app is split into core, shared, and feature modules
 

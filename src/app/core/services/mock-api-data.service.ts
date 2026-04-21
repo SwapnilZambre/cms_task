@@ -43,7 +43,7 @@ export class MockApiDataService {
       severity: 'critical',
       status: 'open',
       owner: 'Nina Patel',
-      createdAt: '2026-04-17T08:14:00.000Z'
+      createdAt: '2026-04-21T08:14:00.000Z'
     },
     {
       id: 'AL-9082',
@@ -51,7 +51,7 @@ export class MockApiDataService {
       severity: 'warning',
       status: 'acknowledged',
       owner: 'Marcus Reed',
-      createdAt: '2026-04-17T07:50:00.000Z'
+      createdAt: '2026-04-21T07:50:00.000Z'
     },
     {
       id: 'AL-9083',
@@ -59,7 +59,7 @@ export class MockApiDataService {
       severity: 'info',
       status: 'resolved',
       owner: 'Nina Patel',
-      createdAt: '2026-04-16T19:22:00.000Z'
+      createdAt: '2026-04-21T06:22:00.000Z'
     },
     {
       id: 'AL-9084',
@@ -67,7 +67,7 @@ export class MockApiDataService {
       severity: 'warning',
       status: 'open',
       owner: 'Elena Diaz',
-      createdAt: '2026-04-16T15:08:00.000Z'
+      createdAt: '2026-04-21T05:08:00.000Z'
     },
     {
       id: 'AL-9085',
@@ -75,7 +75,7 @@ export class MockApiDataService {
       severity: 'critical',
       status: 'acknowledged',
       owner: 'Marcus Reed',
-      createdAt: '2026-04-15T12:10:00.000Z'
+      createdAt: '2026-04-21T02:10:00.000Z'
     },
     {
       id: 'AL-9086',
@@ -83,7 +83,7 @@ export class MockApiDataService {
       severity: 'info',
       status: 'resolved',
       owner: 'Jordan Lee',
-      createdAt: '2026-04-14T23:44:00.000Z'
+      createdAt: '2026-04-20T22:44:00.000Z'
     },
     {
       id: 'AL-9087',
@@ -91,7 +91,7 @@ export class MockApiDataService {
       severity: 'warning',
       status: 'open',
       owner: 'Avery Stone',
-      createdAt: '2026-04-13T09:01:00.000Z'
+      createdAt: '2026-04-20T20:01:00.000Z'
     },
     {
       id: 'AL-9088',
@@ -99,7 +99,7 @@ export class MockApiDataService {
       severity: 'critical',
       status: 'open',
       owner: 'Elena Diaz',
-      createdAt: '2026-04-12T18:19:00.000Z'
+      createdAt: '2026-04-20T17:19:00.000Z'
     },
     {
       id: 'AL-9089',
@@ -107,7 +107,7 @@ export class MockApiDataService {
       severity: 'info',
       status: 'acknowledged',
       owner: 'Jordan Lee',
-      createdAt: '2026-04-11T04:33:00.000Z'
+      createdAt: '2026-04-20T14:33:00.000Z'
     },
     {
       id: 'AL-9090',
@@ -115,7 +115,7 @@ export class MockApiDataService {
       severity: 'warning',
       status: 'resolved',
       owner: 'Nina Patel',
-      createdAt: '2026-04-10T10:45:00.000Z'
+      createdAt: '2026-04-20T11:45:00.000Z'
     },
     {
       id: 'AL-9091',

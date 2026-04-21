@@ -74,6 +74,5 @@ The project leans on reactive streams instead of imperative state updates:
 
 - The project uses `sessionStorage` for the mock token because this is a demo dashboard and session persistence is sufficient.
 - The API is simulated through an Angular HTTP interceptor instead of a real backend or `json-server`.
-- Charts are rendered with lightweight SVG/CSS, keeping the app dependency-free.
-
+- Charts are rendered with `Chart.js`, giving the dashboard a standard charting library while keeping the rest of the architecture simple.
 
